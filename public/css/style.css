@@ -1,0 +1,234 @@
+/* public/css/style.css - Combined styles for all Product CRUD pages */
+
+/* Base Styles - Apply to body and overall typography */
+body {
+    font-family: sans-serif;
+    margin: 0; /* Set body margin to 0, let containers handle spacing */
+    background-color: #f8f9fa; /* A light background color */
+    color: #333;
+}
+
+/* General Container for pages like index */
+.container {
+    max-width: 900px;
+    margin: 20px auto; /* Add margin top/bottom for overall spacing */
+    padding: 20px; /* Add some padding inside the container */
+    background-color: #fff; /* White background for the content area */
+    border-radius: 8px; /* Slightly rounded corners */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Subtle shadow */
+}
+
+/* Specific Container for forms (create/edit) - narrower */
+.form-container {
+    max-width: 600px;
+    margin: 20px auto; /* Same margin for consistency */
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* General Button Styles */
+.btn {
+    display: inline-block;
+    padding: 10px 15px; /* Slightly larger padding for buttons */
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold; /* Make button text bold */
+    color: white;
+    background-color: #007bff;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Smooth hover effect */
+}
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Specific Button Colors */
+.btn-primary { background-color: #007bff; }
+.btn-success { background-color: #28a745; }
+.btn-info { background-color: #17a2b8; }
+.btn-danger { background-color: #dc3545; }
+.btn-warning { background-color: #ffc107; color: #333; }
+.btn-secondary { background-color: #6c757d; }
+
+/* Styles for Page Headers */
+h1 {
+    font-size: 2em;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center; /* Center main headings */
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.header h1 { /* Override specific h1 for index page header */
+    margin: 0;
+    text-align: left;
+}
+
+
+/* Styles specific to index.blade.php (Products List Table) */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.table th, .table td {
+    border: 1px solid #e0e0e0; /* Lighter border for table cells */
+    padding: 10px 12px; /* More padding */
+    text-align: left;
+    vertical-align: top; /* Align content to top */
+}
+.table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    color: #555;
+}
+.table tbody tr:nth-child(even) {
+    background-color: #f9f9f9; /* Zebra striping for readability */
+}
+.table tbody tr:hover {
+    background-color: #eef; /* Subtle hover effect */
+}
+
+/* Alert Messages */
+.alert {
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+}
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+/* Optional: Add other alert types like .alert-danger, .alert-warning */
+
+
+/* Search Form */
+.search-form {
+    margin-bottom: 25px; /* More space below search form */
+    display: flex;
+    gap: 10px;
+    align-items: center; /* Vertically align items */
+}
+.search-form input[type="text"] {
+    flex-grow: 1;
+    padding: 10px 12px; /* Consistent padding with other inputs */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+.search-form .btn {
+    padding: 10px 15px; /* Adjust button padding for search */
+}
+
+
+/* Pagination Links */
+.pagination {
+    margin-top: 25px; /* More space above pagination */
+    display: flex;
+    justify-content: center;
+    gap: 5px; /* Smaller gap between pages */
+}
+.pagination a, .pagination span {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    text-decoration: none;
+    color: #007bff;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.pagination span.current {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    font-weight: bold;
+}
+.pagination a:hover {
+    background-color: #e9ecef;
+    color: #0056b3;
+}
+.pagination span.dots { /* For "..." in pagination */
+    padding: 8px 12px;
+    color: #888;
+}
+
+/* Form Styles (create and edit pages) */
+.form-group {
+    margin-bottom: 20px; /* More space between form groups */
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px; /* More space between label and input */
+    font-weight: bold;
+    color: #555;
+    font-size: 1.05em;
+}
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea {
+    width: calc(100% - 22px); /* Account for padding and border */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+.form-group textarea {
+    min-height: 100px; /* Give textareas a minimum height */
+    resize: vertical; /* Allow vertical resizing */
+}
+.error-message {
+    color: #dc3545; /* Bootstrap red for errors */
+    font-size: 0.85em;
+    margin-top: 5px;
+    font-weight: 500;
+}
+.form-actions { /* Wrapper for form buttons */
+    margin-top: 30px;
+    display: flex;
+    gap: 15px; /* Space between buttons */
+    justify-content: flex-end; /* Align buttons to the right */
+}
+.form-actions .btn {
+    padding: 12px 25px; /* Larger buttons for form actions */
+}
+
+/* Styles specific to show.blade.php (Details Card) */
+.details-card {
+    border: 1px solid #e0e0e0; /* Lighter border */
+    padding: 25px; /* More padding */
+    border-radius: 8px;
+    background-color: #fcfcfc; /* Slightly off-white background */
+    margin-bottom: 20px;
+}
+.details-card p {
+    margin-bottom: 12px; /* More space between detail lines */
+    line-height: 1.6;
+}
+.details-card strong {
+    display: inline-block;
+    width: 120px; /* Slightly wider label alignment */
+    color: #444;
+    font-weight: 600;
+}
+
+/* Specific button margin for show page action buttons */
+.show-actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 10px; /* Space between show page buttons */
+}
+.show-actions form { /* Ensure delete form is aligned with other buttons */
+    margin: 0;
+}
